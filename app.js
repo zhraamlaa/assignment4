@@ -216,11 +216,12 @@ function gambarGrafik(fitur) {
       type: 'pie',
       data: { labels: label, datasets: [{ label: PENGATURAN.labelNilai, data: nilai, backgroundColor: warna }] },
       options: {
-        indexAxis: 'y', maintainAspectRatio: false,
-        plugins: { legend: { display: true, position: 'bottom' } },
-        // beginAtZero: sumbu selalu mulai dari nol agar panjang batang dapat dibandingkan.
-        scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: PENGATURAN.labelNilai } } }
-      }
+  maintainAspectRatio: false,
+  plugins: { legend: { display: true, position: 'bottom' } },
+  scales: {
+    x: { display: false },
+    y: { display: false }
+  }
     });
   } else {
     grafik.data.labels = label;
