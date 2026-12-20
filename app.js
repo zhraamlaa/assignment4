@@ -207,16 +207,17 @@ function gambarTabel(fitur) {
 }
 
   if (!grafik) {
-    grafik = new Chart(document.getElementById('grafik'), {
-      type: 'bar',
-      data: { labels: label, datasets: [{ label: PENGATURAN.labelNilai, data: nilai, backgroundColor: warna }] },
-      options: {
-        indexAxis: 'y', maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        // beginAtZero: sumbu selalu mulai dari nol agar panjang batang dapat dibandingkan.
-        scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: PENGATURAN.labelNilai } } }
-      }
-    });
+   grafik = new Chart(document.getElementById('grafik'), {
+  type: 'bar',
+  data: { labels: label, datasets: [{ label: PENGATURAN.labelNilai, data: nilai, backgroundColor: warna }] },
+  options: {
+    indexAxis: 'y', maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, title: { display: true, text: PENGATURAN.labelNilai } }
+    }
+  }
+});
 
   } else {
     grafik.data.labels = label;
