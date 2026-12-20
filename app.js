@@ -32,9 +32,9 @@ const PENGATURAN = {
   radiusTerbesar: 26,   // piksel, untuk nilai terbesar pada data
   // Warna tiap kategori. Kategori yang tidak terdaftar memakai warnaLain.
   warnaKategori: {
-    'Kabupaten': '#d95f02',
-    'Kota': '#7570b3',
-    'Badan air': '#666666'
+    'Kabupaten': '#2e9e4f',
+    'Kota': '#f2c80f',
+    'Badan air': '#1f77d0'
   },
   warnaLain: '#444444'
 };
@@ -213,11 +213,11 @@ function gambarGrafik(fitur) {
   const warna = label.map(warnaUntuk);
   if (!grafik) {
     grafik = new Chart(document.getElementById('grafik'), {
-      type: 'bar',
+      type: 'pie',
       data: { labels: label, datasets: [{ label: PENGATURAN.labelNilai, data: nilai, backgroundColor: warna }] },
       options: {
         indexAxis: 'y', maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+        plugins: { legend: { display: true, position: 'bottom' } },
         // beginAtZero: sumbu selalu mulai dari nol agar panjang batang dapat dibandingkan.
         scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: PENGATURAN.labelNilai } } }
       }
