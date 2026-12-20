@@ -206,27 +206,6 @@ function gambarTabel(fitur) {
   document.getElementById('pesan-kosong').hidden = fitur.length > 0;
 }
 
-  if (!grafik) {
-   grafik = new Chart(document.getElementById('grafik'), {
-  type: 'bar',
-  data: { labels: label, datasets: [{ label: PENGATURAN.labelNilai, data: nilai, backgroundColor: warna }] },
-  options: {
-    indexAxis: 'y', maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { beginAtZero: true, title: { display: true, text: PENGATURAN.labelNilai } }
-    }
-  }
-});
-
-  } else {
-    grafik.data.labels = label;
-    grafik.data.datasets[0].data = nilai;
-    grafik.data.datasets[0].backgroundColor = warna;
-    grafik.update();
-  }
-}
-
 function tulisRingkasan(hasil, semua) {
   document.getElementById('ringkasan-hasil').textContent =
     'Menampilkan ' + hasil.length + ' dari ' + semua.length + ' ' + PENGATURAN.satuan + '. ' +
