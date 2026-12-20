@@ -206,23 +206,18 @@ function gambarTabel(fitur) {
   document.getElementById('pesan-kosong').hidden = fitur.length > 0;
 }
 
-function gambarGrafik(fitur) {
-  const pasangan = jumlahPerKategori(fitur);
-  const label = pasangan.map(function (x) { return x[0]; });
-  const nilai = pasangan.map(function (x) { return x[1]; });
-  const warna = label.map(warnaUntuk);
   if (!grafik) {
     grafik = new Chart(document.getElementById('grafik'), {
-      type: 'pie',
+      type: 'bar',
       data: { labels: label, datasets: [{ label: PENGATURAN.labelNilai, data: nilai, backgroundColor: warna }] },
       options: {
-  maintainAspectRatio: false,
-  plugins: { legend: { display: true, position: 'bottom' } },
-  scales: {
-    x: { display: false },
-    y: { display: false }
-  }
+        indexAxis: 'y', maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        // beginAtZero: sumbu selalu mulai dari nol agar panjang batang dapat dibandingkan.
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: PENGATURAN.labelNilai } } }
+      }
     });
+
   } else {
     grafik.data.labels = label;
     grafik.data.datasets[0].data = nilai;
